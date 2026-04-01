@@ -1,0 +1,36 @@
+﻿{% assign footer = Model.ContentItem.Content.Footer %}
+
+<footer id="site-footer">
+  <div class="container">
+    <div class="container py-7 space-y-1">
+      <div class="text-base font-bold uppercase">{{ Site.SiteName }}</div>
+      <div class="text-xs md:text-sm">
+        <span class="font-medium">Đơn vị chủ quản: </span>
+        <span class="text-[#C5C5C5]">{{ footer.Owner.Text }}</span>
+      </div>
+
+      <div class="max-md:hidden">
+        <span>
+          <span class="font-medium">Địa chỉ: </span>
+          <span class="text-[#C5C5C5]">{{ footer.Address.Text }}</span>
+        </span>
+        <span class="mx-2 text-[#C5C5C5]">|</span>
+        <span>
+          <span class="font-medium">Điện thoại: </span>
+          <span class="text-[#C5C5C5]">{{ footer.Phone.Text }}</span>
+        </span>
+      </div>
+
+      <div class="md:hidden text-xs md:text-sm space-y-1">
+        <div>
+          <span class="font-medium">Địa chỉ: </span>
+          <span class="text-[#C5C5C5]">{{ footer.Address.Text }}</span>
+        </div>
+        <div>
+          <span class="font-medium">Điện thoại: </span>
+          <span class="text-[#C5C5C5]">{{ footer.Phone.Text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

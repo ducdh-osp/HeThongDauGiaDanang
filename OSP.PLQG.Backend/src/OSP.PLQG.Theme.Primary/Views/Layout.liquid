@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ Culture.Name }}">
+
+<head>
+  <meta charset="utf-8">
+  <title>{% page_title Site.SiteName, position: "before", separator: " - " %}</title>
+
+  {% resources type: "Meta" %}
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  {% style src: "~/OSP.PLQG.Theme.Primary/Styles/main.css", at: "Head" %}
+
+  <!-- INSERT REQUIRED RESOURCES HERE -->
+
+  {% resources type: "HeadLink" %}
+  {% resources type: "Stylesheet" %}
+  {% resources type: "HeadScript" %}
+</head>
+
+<body dir="{{ Culture.Dir }}" class="site-body">
+  <div class="site-wrapper">
+    {{ Model.Header | shape_render }}
+
+    {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_tag: "alias:main-menu" %}
+
+    <main id="main-content" role="main">
+      <div class="container">
+        {% render_body %}
+      </div>
+    </main>
+
+    {{ Model.Footer | shape_render }}
+  </div>
+
+  {% script name:"jquery", use_cdn:"true", at:"Foot" %}
+
+  {% resources type: "FootScript" %}
+</body>
+
+</html>

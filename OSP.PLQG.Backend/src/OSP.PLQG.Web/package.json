@@ -1,0 +1,21 @@
+{
+  "name": "osp.plqg.web",
+  "version": "1.0.0",
+  "description": "Web project with auto SCSS watch",
+  "main": "index.js",
+  "scripts": {
+    "start": "gulp",
+    "watch": "gulp watch",
+    "watch:all": "gulp watchAll",
+    "watch:primary": "gulp watchPrimary",
+    "watch:site": "gulp watchSite",
+    "install": "gulp install",
+    "install:primary": "gulp installPrimary",
+    "install:site": "gulp installSite"
+  },
+  "devDependencies": {
+    "gulp": "^4.0.2"
+  },
+  "author": "",
+  "license": "ISC"
+}

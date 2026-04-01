@@ -1,0 +1,23 @@
+﻿{% assign header = Model.ContentItem.Content.Header %}
+
+<header id="site-header">
+  <div class="container">
+    <div class="flex h-[96px]">
+      <div class="grow-1 flex">
+        <a href="/" class="my-auto flex gap-4">
+          <img src="{{ header.Logo.Paths[0] | asset_url }}" class="w-12 h-12" />
+
+          <span class="my-auto text-3xl font-medium uppercase">
+            {{ Site.SiteName }}
+          </span>
+        </a>
+      </div>
+
+      <div class="flex">
+        <a href="/" class="my-auto font-medium">
+          Đăng nhập
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

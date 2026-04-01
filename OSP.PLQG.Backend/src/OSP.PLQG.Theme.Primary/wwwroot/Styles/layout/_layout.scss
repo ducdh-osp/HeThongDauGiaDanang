@@ -1,0 +1,23 @@
+@use "../abstracts/variables" as variables;
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 1000px;
+
+  .container {
+    margin: auto;
+  }
+
+  .page-title {
+    color: variables.$primary-color;
+  }
+
+  .article-content * {
+    all: revert;
+  }
+
+  #main-content {
+    flex-grow: 1;
+  }
+}

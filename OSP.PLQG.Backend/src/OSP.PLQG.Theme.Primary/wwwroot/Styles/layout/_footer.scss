@@ -1,0 +1,7 @@
+@use "../abstracts/variables" as variables;
+
+#site-footer {
+  background-color: variables.$primary-color;
+  color: variables.$primary-contrast-text-color;
+  font-weight: 500;
+}

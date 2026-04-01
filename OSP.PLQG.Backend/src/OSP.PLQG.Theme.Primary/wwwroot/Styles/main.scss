@@ -1,0 +1,31 @@
+// 1. Abstracts (tools) - Don't generate CSS
+@use 'abstracts/variables';
+@use 'abstracts/functions';
+@use 'abstracts/mixins';
+
+// 2. Vendors (third-party libraries)
+@use 'vendors/bootstrap';
+
+// 3. Base (basic styles)
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/base';
+
+// 4. Layout (main layout)
+@use 'layout/footer';
+@use 'layout/grid';
+@use 'layout/header';
+@use 'layout/layout';
+@use 'layout/navigation';
+
+// 5. Components (reusable components)
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/forms';
+
+// 6. Page-specific styles (individual page styles)
+@use 'pages/home';
+@use 'pages/contact';
+
+// 7. Themes (themes)
+@use 'themes/light-theme';

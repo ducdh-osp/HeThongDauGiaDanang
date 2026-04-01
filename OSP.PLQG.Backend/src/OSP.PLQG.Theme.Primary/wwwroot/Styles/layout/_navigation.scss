@@ -1,0 +1,12 @@
+@use "../abstracts/variables" as variables;
+
+#main-navigation {
+  background-color: variables.$primary-color;
+  color: variables.$primary-contrast-text-color;
+  font-weight: 500;
+
+  ul {
+    display: flex;
+    gap: 20px;
+  }
+}

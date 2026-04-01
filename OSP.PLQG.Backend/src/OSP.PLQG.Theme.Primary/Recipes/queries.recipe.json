@@ -1,0 +1,24 @@
+{
+  "name": "Queries",
+  "displayName": "Site Queries",
+  "description": "Defines all queries for the site",
+  "author": "",
+  "website": "",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [],
+  "tags": ["queries"],
+  "steps": [
+    {
+      "name": "Queries",
+      "Queries": [
+        {
+          "Name": "ArticleFilter",
+          "Source": "Sql",
+          "Template": "[file:text('Snippets/ArticleFilter.sql')]",
+          "ReturnContentItems": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+}
+
+#site-footer {
+  background-color: rgb(0, 43, 127);
+  color: #fff;
+  font-weight: 500;
+}
+
+#site-header {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-image: url("https://phapluat.gov.vn/d9a732f56e0d21030046253229bf933f.svg");
+  background-position: center top;
+  height: 96px;
+}
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 1000px;
+}
+.site-wrapper .container {
+  margin: auto;
+}
+.site-wrapper .page-title {
+  color: rgb(0, 43, 127);
+}
+.site-wrapper .article-content * {
+  all: revert;
+}
+.site-wrapper #main-content {
+  flex-grow: 1;
+}
+
+#main-navigation {
+  background-color: rgb(0, 43, 127);
+  color: #fff;
+  font-weight: 500;
+}
+#main-navigation ul {
+  display: flex;
+  gap: 20px;
+}
+
+.home {
+  color: red;
+}
+/*# sourceMappingURL=main.css.map */

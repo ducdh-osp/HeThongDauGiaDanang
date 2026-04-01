@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\Partials\**" />
+    <EmbeddedResource Remove="Views\Partials\**" />
+    <None Remove="Views\Partials\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OrchardCore.Theme.Targets" Version="2.1.7" />
+    <PackageReference Include="OrchardCore.ContentManagement" Version="2.1.7" />
+    <PackageReference Include="OrchardCore.DisplayManagement" Version="2.1.7" />
+    <PackageReference Include="OrchardCore.ResourceManagement" Version="2.1.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\Styles\abstracts\_functions.scss" />
+    <None Include="wwwroot\Styles\abstracts\_mixins.scss" />
+    <None Include="wwwroot\Styles\abstracts\_variables.scss" />
+    <None Include="wwwroot\Styles\base\_base.scss" />
+    <None Include="wwwroot\Styles\base\_reset.scss" />
+    <None Include="wwwroot\Styles\base\_typography.scss" />
+    <None Include="wwwroot\Styles\components\_buttons.scss" />
+    <None Include="wwwroot\Styles\components\_cards.scss" />
+    <None Include="wwwroot\Styles\components\_forms.scss" />
+    <None Include="wwwroot\Styles\layout\_footer.scss" />
+    <None Include="wwwroot\Styles\layout\_grid.scss" />
+    <None Include="wwwroot\Styles\layout\_header.scss" />
+    <None Include="wwwroot\Styles\layout\_navigation.scss" />
+    <None Include="wwwroot\Styles\main.css" />
+    <None Include="wwwroot\Styles\main.css.map" />
+    <None Include="wwwroot\Styles\main.scss" />
+    <None Include="wwwroot\Styles\pages\_contact.scss" />
+    <None Include="wwwroot\Styles\pages\_home.scss" />
+    <None Include="wwwroot\Styles\themes\_dark-theme.scss" />
+    <None Include="wwwroot\Styles\themes\_light-theme.scss" />
+    <None Include="wwwroot\Styles\vendors\_bootstrap.scss" />
+    <None Include="wwwroot\Styles\vendors\_fontawesome.scss" />
+  </ItemGroup>
+
+</Project>

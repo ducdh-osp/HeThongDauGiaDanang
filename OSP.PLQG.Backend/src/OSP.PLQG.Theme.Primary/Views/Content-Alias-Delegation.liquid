@@ -1,0 +1,60 @@
+{% assign title = Model.ContentItem.Content.TitlePart.Title %}
+{% assign pageSize = 2 %}
+{% assign page = Request.Query.page.first | default: 1 | plus: 0 %}
+{% assign offset = page | minus: 1 | times: pageSize %}
+{% assign items = Queries.ArticlesFilter | query: offset: offset, limit: pageSize %}
+
+<div class="p-4">
+  <span class="page-title text-primary font-medium text-xl">{{ title }}</span>
+  <div class="h-[4px] w-[50px] bg-yellow-400 rounded mt-2"></div>
+
+  <div class="flex gap-4 mt-4">
+    <div class="grow-1 border border-gray-200 rounded p-4">
+      {{ Model.Content | shape_render }}
+
+      <p>Items count: {{ items.size }}</p>
+      {% for item in items %}
+      <div class="flex flex-col mb-4">
+        <a href="{{ item | display_url }}">
+          <img src="{{ item.Content.Article.Thumbnail.Paths[0] | asset_url }}" />
+        </a>
+
+        <a href="{{ item | display_url }}" class="font-medium text-justify line-clamp-2 hover:underline">
+          {{ item | display_text }}
+        </a>
+      </div>
+      {% endfor %}
+
+      <nav aria-label="Page navigation">
+        <ul class="inline-flex -space-x-px text-sm">
+          {% if page > 1 %}
+          <li>
+            <a href="?page={{ page | minus:1 }}"
+              class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700">
+              Trang trước
+            </a>
+          </li>
+          {% endif %}
+
+          <li
+            class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 border border-gray-300 bg-gray-100 text-gray-700">
+            Trang {{ page }}
+          </li>
+
+          {% if items.size == pageSize %}
+          <li>
+            <a href="?page={{ page | plus:1 }}"
+              class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700">
+              Trang sau
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="w-[300px]">
+      {% render_section "RightSide", required: false %}
+    </div>
+  </div>
+</div>

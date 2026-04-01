@@ -1,0 +1,16 @@
+{% assign title = Model.ContentItem.Content.TitlePart.Title %}
+
+<div class="p-4">
+  <span class="page-title text-primary font-medium text-xl">{{ title }}</span>
+  <div class="h-[4px] w-[50px] bg-yellow-400 rounded mt-2"></div>
+
+  <div class="flex gap-4 mt-4">
+    <div class="grow-1 border border-gray-200 rounded p-4">
+      {{ Model.Content | shape_render }}
+    </div>
+
+    <div class="w-[300px]">
+      {% render_section "RightSide", required: false %}
+    </div>
+  </div>
+</div>

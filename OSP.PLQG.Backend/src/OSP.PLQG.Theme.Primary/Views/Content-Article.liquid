@@ -1,0 +1,22 @@
+{% assign content = Model.ContentItem.Content %}
+{% assign article_content = content.HtmlBodyPart.Html
+| replace: '[image]', '<img class="img-fluid" alt="Image" src="/media/' | replace: '[/image]', '" />' %}
+
+<div class="p-4">
+  <span class="page-title text-primary font-medium text-xl">Tiêu đề</span>
+  <div class="h-[4px] w-[50px] bg-yellow-400 rounded mt-2"></div>
+
+  <div class="flex gap-4 mt-4">
+    <div class="grow-1 p-4 border border-gray-200 rounded p-4">
+      <span class="font-medium text-xl">{{ content.TitlePart.Title }}</span>
+
+      <div class="article-content mt-4">
+        {{ article_content | raw }}
+      </div>
+    </div>
+
+    <div class="w-[300px] min-w-[300px]">
+      {% render_section "RightSide", required: false %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSP.PLQG.Web", "src\OSP.PLQG.Web\OSP.PLQG.Web.csproj", "{C1A0871D-2934-46A4-B3A5-9343F690BC7B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Themes", "Themes", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{3B15F2A4-829F-46B3-9767-3AD1F157FAA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSP.PLQG.Theme.Primary", "src\OSP.PLQG.Theme.Primary\OSP.PLQG.Theme.Primary.csproj", "{C6955C68-B5CD-41D3-946F-B10AD3C35D1D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C1A0871D-2934-46A4-B3A5-9343F690BC7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1A0871D-2934-46A4-B3A5-9343F690BC7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1A0871D-2934-46A4-B3A5-9343F690BC7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1A0871D-2934-46A4-B3A5-9343F690BC7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6955C68-B5CD-41D3-946F-B10AD3C35D1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6955C68-B5CD-41D3-946F-B10AD3C35D1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6955C68-B5CD-41D3-946F-B10AD3C35D1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6955C68-B5CD-41D3-946F-B10AD3C35D1D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C6955C68-B5CD-41D3-946F-B10AD3C35D1D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E334FCBE-55AB-4834-B961-F72FEECC0BCF}
+	EndGlobalSection
+EndGlobal
