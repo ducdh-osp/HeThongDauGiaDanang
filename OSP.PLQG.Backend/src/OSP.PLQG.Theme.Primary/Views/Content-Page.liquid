@@ -1,16 +1,24 @@
-{% assign title = Model.ContentItem.Content.TitlePart.Title %}
+{% assign title = Model.ContentItem.DisplayText %}
+{% assign path = Model.ContentItem.Content.AutoroutePart.Path %}
+{% assign alias = Model.ContentItem.Content.AliasPart.Alias %}
 
-<div class="p-4">
-  <span class="page-title text-primary font-medium text-xl">{{ title }}</span>
-  <div class="h-[4px] w-[50px] bg-yellow-400 rounded mt-2"></div>
-
-  <div class="flex gap-4 mt-4">
-    <div class="grow-1 border border-gray-200 rounded p-4">
+{% if alias == "contact" or path == "contact" or title == "Contact" or title == "Liên hệ" %}
+  <div class="w-full">
       {{ Model.Content | shape_render }}
-    </div>
+  </div>
+{% else %}
+  <div class="p-4">
+    <span class="page-title text-primary font-medium text-xl">{{ title }}</span>
+    <div class="h-[4px] w-[50px] bg-yellow-400 rounded mt-2"></div>
 
-    <div class="w-[300px]">
-      {% render_section "RightSide", required: false %}
+    <div class="flex gap-4 mt-4">
+      <div class="grow-1 border border-gray-200 rounded p-4">
+        {{ Model.Content | shape_render }}
+      </div>
+
+      <div class="w-[300px]">
+        {% render_section "RightSide", required: false %}
+      </div>
     </div>
   </div>
-</div>
+{% endif %}

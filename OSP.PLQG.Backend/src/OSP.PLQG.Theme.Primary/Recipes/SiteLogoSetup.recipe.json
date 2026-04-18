@@ -1,0 +1,69 @@
+{
+  "name": "SiteLogoSetup",
+  "displayName": "Site Logo Setup",
+  "description": "Thiết lập Site Settings với Logo",
+  "author": "",
+  "website": "",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [],
+  "tags": ["setup", "logo", "settings"],
+  "steps": [
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "SiteSettings",
+          "DisplayName": "Site Settings",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Securable": true
+            },
+            "OwnAttribution": false
+          },
+          "ContentTypePartDefinitions": [
+            {
+              "PartName": "SiteSettings",
+              "Name": "SiteSettings",
+              "Settings": {
+                "ContentPartSettings": {
+                  "DisplayName": "Site Settings"
+                }
+              }
+            },
+            {
+              "PartName": "Logo",
+              "Name": "Media",
+              "Settings": {
+                "MediaPartSettings": {}
+              }
+            },
+            {
+              "PartName": "Phone",
+              "Name": "TextField",
+              "Settings": {
+                "TextFieldSettings": {
+                  "DisplayName": "Số điện thoại",
+                  "Placeholder": "0123456789"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "SiteSettings": {
+        "Logo": {
+          "Paths": [
+            "/wwwroot/media/logo.png"
+          ]
+        }
+      }
+    }
+  ]
+}

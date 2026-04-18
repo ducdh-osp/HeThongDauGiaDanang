@@ -1,22 +1,35 @@
-﻿{% assign header = Model.ContentItem.Content.Header %}
+{% assign header = Model.ContentItem.Content.Header %}
 
 <header id="site-header">
   <div class="container">
     <div class="flex h-[96px]">
-      <div class="grow-1 flex">
-        <a href="/" class="my-auto flex gap-4">
-          <img src="{{ header.Logo.Paths[0] | asset_url }}" class="w-12 h-12" />
+      <div class="grow-1 flex items-center gap-4">
+        <a href="/" class="flex gap-4 items-center">
+          {% assign logo_path = Site.Properties.SiteSettings.Logo.Paths.first %}
+          {% if logo_path != null %}
+            <img src="{{ logo_path | asset_url }}" alt="Logo {{ Site.SiteName }}" class="w-12 h-12" />
+          {% else %}
+            <div class="w-12 h-12 bg-blue-900 rounded-full"></div>
+          {% endif %}
 
-          <span class="my-auto text-3xl font-medium uppercase">
+          <span class="text-3xl font-medium uppercase">
             {{ Site.SiteName }}
           </span>
         </a>
+
+        {% assign phone = Site.Properties.SiteSettings.Phone.Text %}
+        {% if phone != null and phone != "" %}
+          <div class="ml-8 flex items-center gap-2 text-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>{{ phone }}</span>
+          </div>
+        {% endif %}
       </div>
 
       <div class="flex">
-        <a href="/" class="my-auto font-medium">
-          Đăng nhập
-        </a>
+        <a href="/login" class="my-auto font-medium">Đăng nhập</a>
       </div>
     </div>
   </div>

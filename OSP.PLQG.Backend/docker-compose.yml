@@ -1,0 +1,13 @@
+
+
+services:
+  orchard-web:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: osp_plqg_cms
+    ports:
+      - "5000:8080"
+    volumes:
+      - ./src/OSP.PLQG.Web/App_Data:/app/App_Data
+    restart: unless-stopped
