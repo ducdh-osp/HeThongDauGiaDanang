@@ -3,7 +3,7 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
-src/OSP.PLQG.Web/App_Data
+# src/OSP.PLQG.Web/App_Data
 src/OSP.PLQG.Web/Localization
 src/OSP.PLQG.Web/wwwroot/Default/is-cache
 
