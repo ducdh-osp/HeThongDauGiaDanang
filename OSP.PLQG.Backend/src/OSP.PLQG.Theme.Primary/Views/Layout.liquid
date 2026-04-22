@@ -1,40 +1,132 @@
 <!DOCTYPE html>
-<html lang="{{ Culture.Name }}">
-
+<html lang="{{ Culture.Name }}" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <title>{% page_title Site.SiteName, position: "before", separator: " - " %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% page_title Site.SiteName, position: "before", separator: " - " %}</title>
+    
+    {% resources type: "Meta" %}
+    
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Montserrat', 'Arial', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
 
-  {% resources type: "Meta" %}
-
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  {% style src: "~/OSP.PLQG.Theme.Primary/Styles/main.css", at: "Head" %}
-
-  <!-- INSERT REQUIRED RESOURCES HERE -->
-
-  {% resources type: "HeadLink" %}
-  {% resources type: "Stylesheet" %}
-  {% resources type: "HeadScript" %}
+    {% resources type: "HeadLink" %}
+    {% resources type: "Stylesheet" %}
+    {% resources type: "HeadScript" %}
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif !important;
+            text-rendering: optimizeLegibility;
+        }
+        h1, h2, a, span {
+            letter-spacing: 0 !important;
+        }
+        /* Cố định cho dropdown đè lên các thành phần khác */
+        .dropdown-menu {
+            z-index: 100 !important;
+        }
+    </style>
 </head>
+<body class="bg-gray-50 flex flex-col min-h-screen font-sans">
+    
+    <header class="w-full bg-white shadow-sm relative z-30">
+        {{ Model.Header | shape_render }}
+    </header>
 
-<body dir="{{ Culture.Dir }}" class="site-body">
-  <div class="site-wrapper">
-    {{ Model.Header | shape_render }}
+    <nav class="bg-[#f07c00] w-full shadow-md relative z-20 border-t border-orange-400">
+      <div class="container mx-auto px-4">
+        <ul class="flex flex-wrap justify-center items-center py-4 text-white font-bold text-sm md:text-base uppercase gap-x-6 gap-y-2">
+          
+          <li><a href="/" class="hover:text-gray-200 transition">TRANG CHỦ</a></li>
+          <li class="opacity-40">/</li>
+          
+          <li><a href="/biddingproject" class="hover:text-gray-200 transition">DỰ ÁN ĐẤU GIÁ</a></li>
+          <li class="opacity-40">/</li>
+          
+          <li><a href="/legaldocument" class="hover:text-gray-200 transition">VĂN BẢN PHÁP LUẬT</a></li>
+          <li class="opacity-40">/</li>
+          
+          {% comment %} PHẦN MENU ĐỘNG TIN TỨC BẮT ĐẦU TỪ ĐÂY {% endcomment %}
+          <li class="relative group inline-block dropdown-menu">
+              <a href="/article" class="hover:text-gray-200 transition flex items-center gap-1 py-2">
+                  TIN TỨC
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                  </svg>
+              </a>
+              
+              <ul class="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden border border-gray-100 transform translate-y-4 group-hover:translate-y-0 before:content-[''] before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:border-8 before:border-transparent before:border-b-white">
+                  
+                  {% comment %} 
+                      DÙNG CÁCH GỌI MẠNH NHẤT ĐỂ TRÁNH LỖI ALIAS
+                  {% endcomment %}
+                  {% assign taxItem = Content.ContentItem.ByAlias["articlecategory"] %}
+                  {% assign menuCategories = taxItem.Content.TaxonomyPart.Terms %}
+                  
+                  {% if menuCategories != null and menuCategories.size > 0 %}
+                      {% for cat in menuCategories %}
+                          <li>
+                              <a href="/article?category={{ cat.ContentItemId }}" 
+                                 class="block px-6 py-4 text-sm font-bold text-gray-700 hover:bg-[#f07c00] hover:text-white hover:pl-8 transition-all duration-300 border-b border-gray-50 last:border-none capitalize">
+                                  {{ cat.DisplayText }}
+                              </a>
+                          </li>
+                      {% endfor %}
+                  {% else %}
+                      <li><span class="block px-6 py-4 text-sm text-gray-400 italic normal-case">Đang cập nhật danh mục...</span></li>
+                  {% endif %}
+              </ul>
+          </li>
+          {% comment %} PHẦN MENU ĐỘNG TIN TỨC KẾT THÚC Ở ĐÂY {% endcomment %}
+          
+          <li class="opacity-40">/</li>
+          <li><a href="/contact" class="hover:text-gray-200 transition">LIÊN HỆ</a></li>
 
-    {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_tag: "alias:main-menu" %}
+        </ul>
+      </div>
+    </nav>
 
-    <main id="main-content" role="main">
-      <div class="container">
+    <main id="main-content" class="flex-grow w-full bg-white">
+      <div class="container mx-auto px-4 py-10 min-h-[500px]">
         {% render_body %}
       </div>
     </main>
 
-    {{ Model.Footer | shape_render }}
-  </div>
+    <footer class="w-full">
+        {{ Model.Footer | shape_render }}
+    </footer>
 
-  {% script name:"jquery", use_cdn:"true", at:"Foot" %}
+    {% resources type: "FootScript" %}
 
-  {% resources type: "FootScript" %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if (window.location.pathname.endsWith('/contact')) {
+                const targetElement = document.getElementById('form-lien-he');
+                if (targetElement) {
+                    setTimeout(() => {
+                        targetElement.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }, 300);
+                }
+            }
+        });
+    </script>
 </body>
-
 </html>
